@@ -1,0 +1,237 @@
+(() => {
+  'use strict';
+
+  const translations = {
+    "en": {
+      "meta.description": "Dmitry Shumilov — full-stack software engineer and co-founder of ShumDev.",
+      "meta.title": "Dmitry Shumilov — ShumDev",
+      "aria.home": "Dmitry Shumilov — home",
+      "aria.nav": "Main navigation",
+      "aria.mobile": "Mobile navigation",
+      "aria.open": "Open menu",
+      "aria.close": "Close menu",
+      "aria.hero": "Dmitry Shumilov in a polo shirt",
+      "aria.portrait": "Dmitry Shumilov seated in an armchair with a phone",
+      "aria.facts": "Professional experience",
+      "aria.language": "Language",
+      "aria.footer": "Footer navigation",
+      "nav.home": "Home",
+      "nav.about": "About",
+      "nav.tech": "Technologies",
+      "nav.contact": "Contact",
+      "nav.talk": "Let's talk",
+      "menu.eyebrow": "PERSONAL PROFILE / NAVIGATION",
+      "hero.motto1": "Built with precision.",
+      "hero.motto2": "Designed to last.",
+      "hero.about": "About me",
+      "hero.engineering": "Engineering",
+      "hero.role1": "FULL-STACK",
+      "hero.role2": "SOFTWARE ENGINEER",
+      "hero.description1": "Engineering is about more than writing code. It's about clarity, precision and building digital solutions with purpose.",
+      "hero.description2": "Technology, thoughtful architecture and attention to detail — the foundation of ShumDev.",
+      "about.position": "Co-founder ShumDev",
+      "about.description": "An engineering approach to developing, managing and evolving digital products.",
+      "about.fact0": "4+ years",
+      "about.fact1": "of experience",
+      "about.fact2": "Product",
+      "about.fact3": "development",
+      "about.fact4": "Team",
+      "about.fact5": "management",
+      "about.fact6": "Co-founder",
+      "tech.title": "TECHNOLOGIES",
+      "tech.description": "A modern stack for building reliable, scalable digital products.",
+      "tech.category0": "Frontend",
+      "tech.category0.description": "Interfaces, speed and usability",
+      "tech.category0.aria": "Frontend technologies",
+      "tech.category1": "Backend",
+      "tech.category1.description": "Business logic, APIs and integrations",
+      "tech.category1.aria": "Backend technologies",
+      "tech.category2": "Databases",
+      "tech.category2.description": "Data storage and processing",
+      "tech.category2.aria": "Databases technologies",
+      "tech.category3": "Infrastructure",
+      "tech.category3.description": "Deployment and stability",
+      "tech.category3.aria": "Infrastructure technologies",
+      "tech.category4": "Tools",
+      "tech.category4.description": "Development and version control",
+      "tech.category4.aria": "Tools technologies",
+      "footer.title": "LET'S BUILD.",
+      "footer.description": "Thoughtful engineering. Reliable digital products. Built with purpose.",
+      "footer.company": "ShumDev website",
+      "footer.top": "Back to top",
+      "footer.rights": "All rights reserved.",
+      "footer.role": "Full-stack software engineer & co-founder",
+      "footer.phone": "Phone",
+      "footer.email": "Email"
+    },
+    "ru": {
+      "meta.description": "Дмитрий Шумилов — full-stack инженер-программист и сооснователь ShumDev.",
+      "meta.title": "Дмитрий Шумилов — ShumDev",
+      "aria.home": "Дмитрий Шумилов — главная",
+      "aria.nav": "Основная навигация",
+      "aria.mobile": "Мобильная навигация",
+      "aria.open": "Открыть меню",
+      "aria.close": "Закрыть меню",
+      "aria.hero": "Дмитрий Шумилов в рубашке поло",
+      "aria.portrait": "Дмитрий Шумилов в кресле с телефоном",
+      "aria.facts": "Профессиональный опыт",
+      "aria.language": "Язык",
+      "aria.footer": "Навигация в подвале",
+      "nav.home": "Главная",
+      "nav.about": "Обо мне",
+      "nav.tech": "Технологии",
+      "nav.contact": "Контакты",
+      "nav.talk": "Связаться",
+      "menu.eyebrow": "ЛИЧНЫЙ ПРОФИЛЬ / НАВИГАЦИЯ",
+      "hero.motto1": "Создано с точностью.",
+      "hero.motto2": "Рассчитано надолго.",
+      "hero.about": "Обо мне",
+      "hero.engineering": "Инженерия",
+      "hero.role1": "FULL-STACK",
+      "hero.role2": "ИНЖЕНЕР-ПРОГРАММИСТ",
+      "hero.description1": "Инженерия — это не только код. Это ясность, точность и создание цифровых решений с конкретной целью.",
+      "hero.description2": "Технологии, продуманная архитектура и внимание к деталям — основа ShumDev.",
+      "about.position": "Сооснователь ShumDev",
+      "about.description": "Инженерный подход к разработке, управлению и развитию цифровых продуктов.",
+      "about.fact0": "4+ года",
+      "about.fact1": "опыта",
+      "about.fact2": "Разработка",
+      "about.fact3": "продуктов",
+      "about.fact4": "Управление",
+      "about.fact5": "командой",
+      "about.fact6": "Сооснователь",
+      "tech.title": "ТЕХНОЛОГИИ",
+      "tech.description": "Современный стек для разработки надёжных и масштабируемых цифровых продуктов.",
+      "tech.category0": "Фронтенд",
+      "tech.category0.description": "Интерфейсы, скорость и удобство",
+      "tech.category0.aria": "Фронтенд — технологии",
+      "tech.category1": "Бэкенд",
+      "tech.category1.description": "Бизнес-логика, API и интеграции",
+      "tech.category1.aria": "Бэкенд — технологии",
+      "tech.category2": "Базы данных",
+      "tech.category2.description": "Хранение и обработка данных",
+      "tech.category2.aria": "Базы данных — технологии",
+      "tech.category3": "Инфраструктура",
+      "tech.category3.description": "Развёртывание и стабильность",
+      "tech.category3.aria": "Инфраструктура — технологии",
+      "tech.category4": "Инструменты",
+      "tech.category4.description": "Разработка и контроль версий",
+      "tech.category4.aria": "Инструменты — технологии",
+      "footer.title": "СОЗДАДИМ ВМЕСТЕ.",
+      "footer.description": "Продуманная инженерия. Надёжные цифровые продукты. Создано с целью.",
+      "footer.company": "Сайт ShumDev",
+      "footer.top": "Наверх",
+      "footer.rights": "Все права защищены.",
+      "footer.role": "Full-stack инженер-программист и сооснователь",
+      "footer.phone": "Телефон",
+      "footer.email": "Эл. почта"
+    },
+    "th": {
+      "meta.description": "ดมิทรี ชูมิลอฟ — วิศวกรซอฟต์แวร์ฟูลสแตกและผู้ร่วมก่อตั้ง ShumDev",
+      "meta.title": "ดมิทรี ชูมิลอฟ — ShumDev",
+      "aria.home": "ดมิทรี ชูมิลอฟ — หน้าหลัก",
+      "aria.nav": "เมนูหลัก",
+      "aria.mobile": "เมนูบนมือถือ",
+      "aria.open": "เปิดเมนู",
+      "aria.close": "ปิดเมนู",
+      "aria.hero": "ดมิทรี ชูมิลอฟสวมเสื้อโปโล",
+      "aria.portrait": "ดมิทรี ชูมิลอฟนั่งบนเก้าอี้พร้อมโทรศัพท์",
+      "aria.facts": "ประสบการณ์การทำงาน",
+      "aria.language": "ภาษา",
+      "aria.footer": "เมนูส่วนท้าย",
+      "nav.home": "หน้าหลัก",
+      "nav.about": "เกี่ยวกับ",
+      "nav.tech": "เทคโนโลยี",
+      "nav.contact": "ติดต่อ",
+      "nav.talk": "พูดคุย",
+      "menu.eyebrow": "โปรไฟล์ส่วนตัว / เมนู",
+      "hero.motto1": "สร้างด้วยความแม่นยำ",
+      "hero.motto2": "ออกแบบให้ยั่งยืน",
+      "hero.about": "เกี่ยวกับฉัน",
+      "hero.engineering": "วิศวกรรม",
+      "hero.role1": "ฟูลสแตก",
+      "hero.role2": "วิศวกรซอฟต์แวร์",
+      "hero.description1": "วิศวกรรมไม่ใช่แค่การเขียนโค้ด แต่คือความชัดเจน ความแม่นยำ และการสร้างโซลูชันดิจิทัลอย่างมีเป้าหมาย",
+      "hero.description2": "เทคโนโลยี สถาปัตยกรรมที่ผ่านการคิดอย่างรอบคอบ และความใส่ใจในรายละเอียด คือรากฐานของ ShumDev",
+      "about.position": "ผู้ร่วมก่อตั้ง ShumDev",
+      "about.description": "แนวทางเชิงวิศวกรรมในการพัฒนา บริหารจัดการ และต่อยอดผลิตภัณฑ์ดิจิทัล",
+      "about.fact0": "4+ ปี",
+      "about.fact1": "ประสบการณ์",
+      "about.fact2": "การพัฒนา",
+      "about.fact3": "ผลิตภัณฑ์",
+      "about.fact4": "การบริหาร",
+      "about.fact5": "ทีม",
+      "about.fact6": "ผู้ร่วมก่อตั้ง",
+      "tech.title": "เทคโนโลยี",
+      "tech.description": "ชุดเทคโนโลยีสมัยใหม่สำหรับสร้างผลิตภัณฑ์ดิจิทัลที่เชื่อถือได้และรองรับการขยายตัว",
+      "tech.category0": "ฟรอนต์เอนด์",
+      "tech.category0.description": "อินเทอร์เฟซ ความเร็ว และความสะดวกในการใช้งาน",
+      "tech.category0.aria": "เทคโนโลยี: ฟรอนต์เอนด์",
+      "tech.category1": "แบ็กเอนด์",
+      "tech.category1.description": "ตรรกะทางธุรกิจ API และการเชื่อมต่อระบบ",
+      "tech.category1.aria": "เทคโนโลยี: แบ็กเอนด์",
+      "tech.category2": "ฐานข้อมูล",
+      "tech.category2.description": "การจัดเก็บและประมวลผลข้อมูล",
+      "tech.category2.aria": "เทคโนโลยี: ฐานข้อมูล",
+      "tech.category3": "โครงสร้างพื้นฐาน",
+      "tech.category3.description": "การนำระบบขึ้นใช้งานและความเสถียร",
+      "tech.category3.aria": "เทคโนโลยี: โครงสร้างพื้นฐาน",
+      "tech.category4": "เครื่องมือ",
+      "tech.category4.description": "การพัฒนาและการควบคุมเวอร์ชัน",
+      "tech.category4.aria": "เทคโนโลยี: เครื่องมือ",
+      "footer.title": "มาสร้างไปด้วยกัน",
+      "footer.description": "วิศวกรรมที่ผ่านการคิดอย่างรอบคอบ ผลิตภัณฑ์ดิจิทัลที่เชื่อถือได้ สร้างอย่างมีเป้าหมาย",
+      "footer.company": "เว็บไซต์ ShumDev",
+      "footer.top": "กลับด้านบน",
+      "footer.rights": "สงวนลิขสิทธิ์",
+      "footer.role": "วิศวกรซอฟต์แวร์ฟูลสแตกและผู้ร่วมก่อตั้ง",
+      "footer.phone": "โทรศัพท์",
+      "footer.email": "อีเมล"
+    }
+  };
+  const storageKey = 'shumdev-dmitry-language';
+  const switches = [...document.querySelectorAll('[data-language-switch]')];
+  const buttons = switches.flatMap((group) => [...group.querySelectorAll('[data-language]')]);
+  const attributes = ['aria-label', 'alt', 'title', 'content'];
+  const isSupported = (language) => Object.hasOwn(translations, language);
+
+  function applyLanguage(language, persist = true) {
+    if (!isSupported(language)) language = 'en';
+    const dictionary = translations[language];
+    document.documentElement.lang = language;
+
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const value = dictionary[element.dataset.i18n];
+      if (typeof value === 'string') element.textContent = value;
+    });
+    attributes.forEach((attribute) => {
+      const marker = `data-i18n-${attribute}`;
+      document.querySelectorAll(`[${marker}]`).forEach((element) => {
+        const value = dictionary[element.getAttribute(marker)];
+        if (typeof value === 'string') element.setAttribute(attribute, value);
+      });
+    });
+    switches.forEach((group) => { group.dataset.activeLanguage = language; });
+    buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.language === language));
+    });
+    if (persist) {
+      try { localStorage.setItem(storageKey, language); } catch { /* Storage may be blocked. */ }
+    }
+    document.dispatchEvent(new CustomEvent('site:languagechange', { detail: { language } }));
+  }
+
+  let language = 'en';
+  try { language = localStorage.getItem(storageKey) || 'en'; } catch { /* English fallback. */ }
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.dataset.language !== document.documentElement.lang) {
+        applyLanguage(button.dataset.language);
+      }
+    });
+  });
+  document.querySelectorAll('[data-year]').forEach((element) => {
+    element.textContent = String(new Date().getFullYear());
+  });
+  applyLanguage(language, false);
+})();

@@ -37,9 +37,10 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const links = [
     ...nav.querySelectorAll('a'),
+    ...header.querySelectorAll('.site-contact[href]'),
     ...menu.querySelectorAll('.mobile-nav a'),
   ];
-  const sectionHashes = ['#home', '#profile', '#technologies'];
+  const sectionHashes = ['#home', '#profile', '#technologies', '#contact'];
   const knownHash = () =>
     sectionHashes.includes(location.hash) ? location.hash : '#home';
   let current = knownHash();
@@ -61,7 +62,11 @@
   });
   function measureIndicator() {
     const active = nav.querySelector('.is-current');
-    if (!active || !nav.offsetWidth) return;
+    if (!nav.offsetWidth) return;
+    if (!active) {
+      nav.classList.remove('is-measured');
+      return;
+    }
     indicator.style.width = `${active.offsetWidth}px`;
     indicator.style.transform = `translateX(${active.offsetLeft}px)`;
     nav.classList.add('is-measured');
@@ -163,6 +168,7 @@
     measureIndicator();
   });
   window.addEventListener('resize', measureIndicator, { passive: true });
+  document.addEventListener('site:languagechange', measureIndicator);
   window.addEventListener('hashchange', () => setCurrent(knownHash()));
   let lastY = window.scrollY,
     frame = 0;
@@ -170,7 +176,8 @@
     frame = 0;
     if (menu.open) return;
     const y = Math.max(0, window.scrollY);
-    const visibleHash =
+    const atBottom = y > 0 && y + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    const visibleHash = atBottom ? '#contact' :
       [...sectionHashes].reverse().find((hash) => {
         const section = document.getElementById(hash.slice(1));
         return (
