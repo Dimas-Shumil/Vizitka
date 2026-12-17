@@ -3,6 +3,14 @@
 
   const translations = {
     "en": {
+      "qr.title": "Scan to connect",
+      "qr.copy": "Copy link",
+      "pwa.title": "Stay connected",
+      "pwa.intro": "Install this portfolio for quick access.",
+      "pwa.portfolio": "Personal portfolio",
+      "pwa.install": "Install",
+      "pwa.later": "Later",
+      "pwa.close": "Close",
       "meta.description": "Dmitry Shumilov — full-stack software engineer and co-founder of ShumDev.",
       "meta.title": "Dmitry Shumilov — ShumDev",
       "aria.home": "Dmitry Shumilov — home",
@@ -18,6 +26,7 @@
       "nav.home": "Home",
       "nav.about": "About",
       "nav.tech": "Technologies",
+      "nav.booking": "Engineering",
       "nav.contact": "Contact",
       "nav.talk": "Let's talk",
       "menu.eyebrow": "PERSONAL PROFILE / NAVIGATION",
@@ -65,6 +74,14 @@
       "footer.email": "Email"
     },
     "ru": {
+      "qr.title": "Отсканируйте, чтобы связаться",
+      "qr.copy": "Скопировать ссылку",
+      "pwa.title": "Всегда под рукой",
+      "pwa.intro": "Установите визитку для быстрого доступа.",
+      "pwa.portfolio": "Персональная визитка",
+      "pwa.install": "Установить",
+      "pwa.later": "Позже",
+      "pwa.close": "Закрыть",
       "meta.description": "Дмитрий Шумилов — full-stack инженер-программист и сооснователь ShumDev.",
       "meta.title": "Дмитрий Шумилов — ShumDev",
       "aria.home": "Дмитрий Шумилов — главная",
@@ -80,6 +97,7 @@
       "nav.home": "Главная",
       "nav.about": "Обо мне",
       "nav.tech": "Технологии",
+      "nav.booking": "Инженерия",
       "nav.contact": "Контакты",
       "nav.talk": "Связаться",
       "menu.eyebrow": "ЛИЧНЫЙ ПРОФИЛЬ / НАВИГАЦИЯ",
@@ -127,6 +145,14 @@
       "footer.email": "Эл. почта"
     },
     "th": {
+      "qr.title": "สแกนเพื่อเชื่อมต่อ",
+      "qr.copy": "คัดลอกลิงก์",
+      "pwa.title": "เข้าถึงได้ทุกเวลา",
+      "pwa.intro": "ติดตั้งเว็บไซต์ส่วนตัวเพื่อเข้าถึงได้อย่างรวดเร็ว",
+      "pwa.portfolio": "เว็บไซต์ส่วนตัว",
+      "pwa.install": "ติดตั้ง",
+      "pwa.later": "ภายหลัง",
+      "pwa.close": "ปิด",
       "meta.description": "ดมิทรี ชูมิลอฟ — วิศวกรซอฟต์แวร์ฟูลสแตกและผู้ร่วมก่อตั้ง ShumDev",
       "meta.title": "ดมิทรี ชูมิลอฟ — ShumDev",
       "aria.home": "ดมิทรี ชูมิลอฟ — หน้าหลัก",
@@ -142,6 +168,7 @@
       "nav.home": "หน้าหลัก",
       "nav.about": "เกี่ยวกับ",
       "nav.tech": "เทคโนโลยี",
+      "nav.booking": "วิศวกรรม",
       "nav.contact": "ติดต่อ",
       "nav.talk": "พูดคุย",
       "menu.eyebrow": "โปรไฟล์ส่วนตัว / เมนู",

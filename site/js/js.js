@@ -40,7 +40,7 @@
     ...header.querySelectorAll('.site-contact[href]'),
     ...menu.querySelectorAll('.mobile-nav a'),
   ];
-  const sectionHashes = ['#home', '#profile', '#technologies', '#contact'];
+  const sectionHashes = ['#home', '#profile', '#technologies', '#booking', '#contact'];
   const knownHash = () =>
     sectionHashes.includes(location.hash) ? location.hash : '#home';
   let current = knownHash();

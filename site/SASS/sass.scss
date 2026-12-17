@@ -1,9 +1,6 @@
-$bg: #f4f1ee;
-$accent: #801f30;
-$text: #292327;
-$muted: #524b4d;
-$ease: cubic-bezier(0.22, 1, 0.36, 1);
-$line: rgba(128, 31, 48, 0.4);
+@use 'tokens' as *;
+@use 'components/booking';
+@use 'components/pwa';
 
 *,
 *::before,
@@ -65,11 +62,11 @@ h1 {
 }
 .hero__frame {
   position: absolute;
-  inset: 3.3% 2%;
+  inset: 3.3% $section-frame-inset;
   z-index: 8;
   pointer-events: none;
   border: 1px solid $line;
-  border-radius: clamp(12px, 1.2vw, 22px);
+  border-radius: $section-frame-radius;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.105),
     0 0 24px rgba(63, 44, 48, 0.0432);
@@ -78,7 +75,7 @@ h1 {
   position: absolute;
   z-index: 5;
   top: 21.5%;
-  left: 5.4%;
+  left: $section-gutter;
 }
 .hero__identity h1 {
   color: $accent;
@@ -184,7 +181,7 @@ h1 {
 .hero__lower {
   position: absolute;
   z-index: 6;
-  left: 5.4%;
+  left: $section-gutter;
   top: 71.4%;
   display: flex;
   gap: clamp(12px, 2vw, 34px);
@@ -272,7 +269,7 @@ h1 {
 .hero__description {
   position: absolute;
   z-index: 6;
-  left: 5.4%;
+  left: $section-gutter;
   right: 5.4%;
   bottom: 11.6%;
   color: #fff;
@@ -371,8 +368,8 @@ a:focus-visible,
     height: max(820px, 100dvh);
   }
   .hero__frame {
-    inset: 14px;
-    border-radius: 17px;
+    inset: $section-frame-inset;
+    border-radius: $section-frame-radius;
   }
   .hero__identity {
     top: 115px;
@@ -473,8 +470,8 @@ a:focus-visible,
     height: max(740px, 100dvh);
   }
   .hero__frame {
-    inset: 10px;
-    border-radius: 14px;
+    inset: $section-frame-inset;
+    border-radius: $section-frame-radius;
   }
   .hero__identity {
     top: 91px;
@@ -551,7 +548,7 @@ a:focus-visible,
   position: fixed;
   z-index: 20;
   top: max(9dvh, env(safe-area-inset-top));
-  left: 5.4%;
+  left: $section-gutter;
   right: 5.4%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1058,7 +1055,7 @@ html.menu-locked {
   min-height: max(620px, 55.4vw);
   display: grid;
   align-content: center;
-  padding: clamp(100px, 8.6vw, 170px) 5.3% clamp(40px, 4vw, 80px);
+  padding: clamp(100px, 8.6vw, 170px) $section-gutter clamp(40px, 4vw, 80px);
   background: transparent;
   color: #292327;
 }
@@ -1088,9 +1085,9 @@ html.menu-locked {
 .about__frame {
   position: absolute;
   z-index: 4;
-  inset: clamp(7px, 0.75vw, 14px);
-  border: 1px solid #92777b35;
-  border-radius: clamp(16px, 2.4vw, 42px);
+  inset: $section-frame-inset;
+  border: 1px solid #801f3040;
+  border-radius: $section-frame-radius;
   box-shadow:
     inset 0 1px 1px #ffffffc4,
     0 0 16px #56343a08;
@@ -1100,7 +1097,7 @@ html.menu-locked {
   position: absolute;
   z-index: 3;
   top: clamp(28px, 2.7vw, 54px);
-  left: 3.25%;
+  left: $section-gutter;
   font-size: clamp(17px, 1.8vw, 34px);
   font-weight: 600;
   line-height: 1.2;
@@ -1159,10 +1156,18 @@ html.menu-locked {
   position: absolute;
   z-index: 1;
   top: 5%;
-  bottom: 0;
-  right: 0;
+  bottom: $section-frame-inset;
+  right: $section-frame-inset;
   width: 56%;
+  border-bottom-right-radius: $section-frame-radius;
   pointer-events: none;
+}
+// Clip the portrait to the section frame without cutting off the background title.
+.about__portrait-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
 }
 .about__portrait {
   position: absolute;
@@ -1317,10 +1322,6 @@ html.menu-locked {
     border-color 0.45s var(--about-ease);
 }
 @media (min-width: 901px) and (max-width: 1150px) {
-  .about {
-    padding-left: 4.8%;
-    padding-right: 4.8%;
-  }
   .about__heading,
   .about__facts {
     width: 45%;
@@ -1340,11 +1341,11 @@ html.menu-locked {
   .about {
     display: block;
     min-height: 0;
-    padding: 88px 6% 40px;
+    padding: 88px $section-gutter-mobile 40px;
   }
   .about__index {
     top: 29px;
-    left: 6%;
+    left: $section-gutter-mobile;
     font-size: 19px;
   }
   .about__heading,
@@ -1411,11 +1412,7 @@ html.menu-locked {
 }
 @media (max-width: 480px) {
   .about {
-    padding: 78px 6% 30px;
-  }
-  .about__frame {
-    inset: 8px;
-    border-radius: 23px;
+    padding: 78px $section-gutter-mobile 30px;
   }
   .about__portrait-slot {
     height: 91vw;
@@ -1467,7 +1464,7 @@ html.menu-locked {
   isolation: isolate;
   overflow: hidden;
   color: #292327;
-  padding: clamp(29px, 3.8vw, 73px) 5.4% clamp(40px, 4.1vw, 79px);
+  padding: clamp(29px, 3.8vw, 73px) $section-gutter clamp(40px, 4.1vw, 79px);
   background: transparent;
 }
 .tech:focus {
@@ -1480,9 +1477,9 @@ html.menu-locked {
 .tech__frame {
   position: absolute;
   z-index: 4;
-  inset: clamp(8px, 1.8vw, 34px);
+  inset: $section-frame-inset;
   border: 1px solid #801f3040;
-  border-radius: clamp(15px, 1.5vw, 29px);
+  border-radius: $section-frame-radius;
   box-shadow: inset 0 1px 1px #ffffff90;
   pointer-events: none;
 }
@@ -1860,7 +1857,7 @@ html.menu-locked {
 }
 @media (max-width: 900px) {
   .tech {
-    padding: 32px 6% 40px;
+    padding: 32px $section-gutter-mobile 40px;
   }
   .tech__intro {
     display: block;
@@ -2134,7 +2131,7 @@ html:not([lang='en']) .about__fact-label {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(37px, 4.5vw, 86px) 5.4% clamp(34px, 4vw, 76px);
+  padding: clamp(37px, 4.5vw, 86px) $section-gutter clamp(34px, 4vw, 76px);
   background: transparent;
   scroll-margin-top: 20px;
 }
@@ -2150,9 +2147,9 @@ html:not([lang='en']) .about__fact-label {
 }
 .footer__frame {
   position: absolute;
-  inset: clamp(8px, 1.8vw, 34px);
+  inset: $section-frame-inset;
   border: 1px solid #801f3040;
-  border-radius: clamp(15px, 1.5vw, 29px);
+  border-radius: $section-frame-radius;
   box-shadow: inset 0 1px 1px #ffffff99;
   pointer-events: none;
 }
@@ -2303,7 +2300,7 @@ html:not([lang='en']) .about__fact-label {
 }
 @media (max-width: 900px) {
   .site-footer {
-    padding-inline: 6%;
+    padding-inline: $section-gutter-mobile;
   }
   .footer__main {
     grid-template-columns: 1fr;
@@ -2341,4 +2338,9 @@ html:not([lang='en']) .about__fact-label {
 .site-contact.is-current {
   border-color: #801f30;
   color: #681725;
+}
+
+// The extra Engineering link needs a little less horizontal space on narrow desktops.
+@media (min-width: 901px) and (max-width: 1150px) {
+  .site-nav .nav-link { padding-inline: 10px; font-size: 12px; }
 }

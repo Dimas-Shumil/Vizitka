@@ -1,0 +1,12 @@
+$bg: #f4f1ee;
+$accent: #801f30;
+$text: #292327;
+$muted: #524b4d;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$line: rgba(128, 31, 48, 0.4);
+
+// Shared gutters keep all portfolio sections aligned.
+$section-gutter: 5.4%;
+$section-gutter-mobile: 6%;
+$section-frame-inset: clamp(8px, 1.8vw, 34px);
+$section-frame-radius: clamp(15px, 1.5vw, 29px);
