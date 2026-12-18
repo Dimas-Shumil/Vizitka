@@ -1,0 +1,9 @@
+# Public profile and rendering assets are crawlable.
+User-agent: *
+Disallow: /api/
+
+# Search access is separate from permission to use content for model training.
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://ds.shumdev.ru/sitemap.xml

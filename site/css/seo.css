@@ -1,0 +1,12 @@
+/* Keep the existing visual system and extend it with a readable professional profile. */
+.language-switch__button { text-decoration: none; }
+.professional-profile { color: #292327; padding: clamp(36px,6vw,88px) clamp(20px,5vw,80px); border-top: 1px solid #801f3026; background: #f4f1ee; }
+.professional-profile h2 { font-size: clamp(24px,3vw,42px); margin: 0 0 24px; line-height: 1.15; }
+.professional-profile__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 48px; }
+.professional-profile h3 { font-size: 17px; line-height: 1.4; margin: 0 0 8px; }
+.professional-profile p { font-size: 15px; line-height: 1.65; margin: 0; color: #51454a; overflow-wrap: anywhere; }
+.professional-profile__links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.professional-profile__links a { color: #801f30; font-weight: 700; text-decoration: none; }
+.professional-profile__links a:hover { color: #292327; }
+.professional-profile__links a:focus-visible { outline: 2px solid #801f30; outline-offset: 4px; }
+@media (max-width: 720px) { .professional-profile__grid { grid-template-columns: 1fr; } }

@@ -2019,12 +2019,12 @@ html.menu-locked {
   -webkit-tap-highlight-color: transparent;
   transition: color .3s ease, background .3s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
 }
-.language-switch__button[aria-pressed='true'] {
+.language-switch__button[aria-current='page'] {
   color: #fff;
   text-shadow: 0 1px 3px #4e0e1a66;
 }
 @media (hover: hover) {
-  .language-switch__button[aria-pressed='false']:hover {
+  .language-switch__button:not([aria-current='page']):hover {
     background: #801f3010;
     color: #681725;
   }
@@ -2037,7 +2037,7 @@ html.menu-locked {
   outline: 2px solid #801f30;
   outline-offset: -2px;
 }
-.language-switch__button[aria-pressed='true']:focus-visible {
+.language-switch__button[aria-current='page']:focus-visible {
   outline-color: #fff;
 }
 @media (min-width: 901px) and (max-width: 1150px) {

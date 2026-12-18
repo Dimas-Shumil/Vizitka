@@ -2929,13 +2929,13 @@ html.menu-locked {
   transition: color 0.3s ease, background 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.language-switch__button[aria-pressed=true] {
+.language-switch__button[aria-current=page] {
   color: #fff;
   text-shadow: 0 1px 3px rgba(78, 14, 26, 0.4);
 }
 
 @media (hover: hover) {
-  .language-switch__button[aria-pressed=false]:hover {
+  .language-switch__button:not([aria-current=page]):hover {
     background: rgba(128, 31, 48, 0.062745098);
     color: #681725;
   }
@@ -2950,7 +2950,7 @@ html.menu-locked {
   outline-offset: -2px;
 }
 
-.language-switch__button[aria-pressed=true]:focus-visible {
+.language-switch__button[aria-current=page]:focus-visible {
   outline-color: #fff;
 }
 
