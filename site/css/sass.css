@@ -145,13 +145,10 @@
   letter-spacing: -0.025em;
 }
 .booking__brand {
-  color: #801f30;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.07em;
-}
-.booking__brand span {
-  color: #a8444d;
+  display: block;
+  width: 30px;
+  height: auto;
+  flex: 0 0 auto;
 }
 .booking__session {
   font-size: 12px;
@@ -840,11 +837,11 @@ html[lang=th] .booking h3 {
   max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px));
   overflow-y: auto;
   padding: 20px;
-  border: 1px solid rgba(128, 31, 48, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1411764706);
   border-radius: 22px;
-  background: linear-gradient(145deg, #fffdfa, #f1eae6);
-  color: #292327;
-  box-shadow: 0 18px 50px rgba(73, 54, 56, 0.1882352941), inset 0 1px 2px #fff;
+  background: linear-gradient(145deg, #262626, #121212);
+  color: #f7f7f7;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.0941176471);
   animation: pwa-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .pwa-install[hidden],
@@ -859,13 +856,13 @@ html[lang=th] .booking h3 {
 }
 .pwa-install h2 {
   margin: 0;
-  color: #801f30;
+  color: #f7f7f7;
   font-size: 22px;
   letter-spacing: -0.035em;
 }
 .pwa-install__intro {
   margin: 5px 0 15px;
-  color: #524b4d;
+  color: #c4c4c4;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -875,7 +872,7 @@ html[lang=th] .booking h3 {
   align-items: center;
   gap: 10px;
   padding: 12px 0;
-  border-top: 1px solid rgba(128, 31, 48, 0.0980392157);
+  border-top: 1px solid rgba(255, 255, 255, 0.1254901961);
 }
 .pwa-install__app img {
   width: 44px;
@@ -892,7 +889,7 @@ html[lang=th] .booking h3 {
 }
 .pwa-install__app small {
   margin-top: 4px;
-  color: #524b4d;
+  color: #c4c4c4;
   font-size: 12px;
 }
 .pwa-install :where(button) {
@@ -902,7 +899,7 @@ html[lang=th] .booking h3 {
 }
 .pwa-install button:focus-visible,
 .pwa-install a:focus-visible {
-  outline: 2px solid #801f30;
+  outline: 2px solid #dc8a95;
   outline-offset: 3px;
 }
 .pwa-install__action, .pwa-install__later, .pwa-install__close {
@@ -910,20 +907,20 @@ html[lang=th] .booking h3 {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border: 1px solid rgba(128, 31, 48, 0.1882352941);
+  border: 1px solid rgba(255, 255, 255, 0.1411764706);
   border-radius: 11px;
 }
 .pwa-install__action {
   padding: 8px 13px;
   font-size: 13px;
   font-weight: 600;
-  background: linear-gradient(145deg, #a03948, #801f30);
+  background: linear-gradient(145deg, #a8444d, #801f30);
   color: #fff;
-  box-shadow: 0 3px 9px rgba(128, 31, 48, 0.1333333333);
+  box-shadow: 0 3px 12px rgba(128, 31, 48, 0.3333333333);
   text-align: center;
 }
 .pwa-install__action:not(:disabled):hover {
-  background: #691b2a;
+  background: #681725;
   transform: translateY(-1px);
 }
 .pwa-install__action:disabled {
@@ -933,24 +930,24 @@ html[lang=th] .booking h3 {
 .pwa-install__close {
   flex: 0 0 44px;
   background: transparent;
-  color: #801f30;
+  color: #f7f7f7;
   font-size: 24px;
 }
 .pwa-install__later {
   width: 100%;
   margin-top: 4px;
-  background: #fff9f6;
-  color: #801f30;
+  background: rgba(255, 255, 255, 0.0431372549);
+  color: #f7f7f7;
   font-size: 13px;
 }
 .pwa-install__close:hover, .pwa-install__later:hover {
-  background: rgba(128, 31, 48, 0.062745098);
+  background: rgba(255, 255, 255, 0.0823529412);
 }
 .pwa-install__help {
   padding: 0 0 12px;
   font-size: 13px;
   line-height: 1.45;
-  color: #524b4d;
+  color: #c4c4c4;
 }
 
 @keyframes pwa-enter {
@@ -1530,38 +1527,39 @@ a:focus-visible,
 .site-mark {
   justify-self: start;
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  max-width: 100%;
   border-radius: 6px;
-  color: #801f30;
-  text-shadow: 0 2px 12px rgba(63, 44, 48, 0.18);
-  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #292327;
+  white-space: nowrap;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-mark__symbol {
+  display: block;
+  width: clamp(29px, 2.8vw, 43px);
+  height: auto;
+  flex: 0 0 auto;
 }
 
 .site-mark strong {
-  font-size: clamp(24px, 2.4vw, 36px);
-  letter-spacing: -0.075em;
-  line-height: 0.9;
-}
-
-.site-mark strong span {
-  color: #a8444d;
-}
-
-.site-mark small {
-  font-size: 8px;
-  letter-spacing: 0.19em;
-  font-weight: 600;
+  font: 800 clamp(14px, 1.35vw, 21px)/1 Arial, sans-serif;
+  letter-spacing: -0.045em;
 }
 
 .site-mark:hover {
-  color: #681725;
-  text-shadow: 0 0 18px rgba(128, 31, 48, 0.3);
+  filter: drop-shadow(0 3px 8px rgba(128, 31, 48, 0.1490196078));
 }
 
 .site-mark:active {
   transform: scale(0.97);
+}
+
+.site-mark:focus-visible {
+  outline: 2px solid #801f30;
+  outline-offset: 5px;
 }
 
 .site-nav {
@@ -1925,7 +1923,7 @@ html.menu-locked {
     right: 25px;
   }
   .site-mark strong {
-    font-size: 25px;
+    font-size: 14px;
   }
   .site-contact {
     padding: 0 15px;
@@ -3292,5 +3290,10 @@ html:not([lang=en]) .about__fact-label {
   .site-nav .nav-link {
     padding-inline: 10px;
     font-size: 12px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1050px), (max-width: 360px) {
+  .site-header .site-mark strong {
+    display: none;
   }
 }

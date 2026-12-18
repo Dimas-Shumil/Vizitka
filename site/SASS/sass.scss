@@ -572,39 +572,38 @@ a:focus-visible,
   opacity: 1;
   pointer-events: auto;
 }
+// The same geometric ShumDev mark lives in all navigation surfaces.
 .site-mark {
   justify-self: start;
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  max-width: 100%;
   border-radius: 6px;
-  color: $accent;
-  text-shadow: 0 2px 12px rgba(63, 44, 48, 0.18);
-  transition:
-    color 0.4s $ease,
-    transform 0.4s $ease,
-    text-shadow 0.4s $ease;
+  color: #292327;
+  white-space: nowrap;
+  transition: transform 0.4s $ease, filter 0.4s $ease;
+}
+.site-mark__symbol {
+  display: block;
+  width: clamp(29px, 2.8vw, 43px);
+  height: auto;
+  flex: 0 0 auto;
 }
 .site-mark strong {
-  font-size: clamp(24px, 2.4vw, 36px);
-  letter-spacing: -0.075em;
-  line-height: 0.9;
-}
-.site-mark strong span {
-  color: #a8444d;
-}
-.site-mark small {
-  font-size: 8px;
-  letter-spacing: 0.19em;
-  font-weight: 600;
+  font: 800 clamp(14px, 1.35vw, 21px)/1 Arial, sans-serif;
+  letter-spacing: -0.045em;
 }
 .site-mark:hover {
-  color: #681725;
-  text-shadow: 0 0 18px rgba(128, 31, 48, 0.3);
+  filter: drop-shadow(0 3px 8px #801f3026);
 }
 .site-mark:active {
   transform: scale(0.97);
+}
+.site-mark:focus-visible {
+  outline: 2px solid #801f30;
+  outline-offset: 5px;
 }
 .site-nav {
   position: relative;
@@ -970,7 +969,7 @@ html.menu-locked {
     right: 25px;
   }
   .site-mark strong {
-    font-size: 25px;
+    font-size: 14px;
   }
   .site-contact {
     padding: 0 15px;
@@ -2343,4 +2342,10 @@ html:not([lang='en']) .about__fact-label {
 // The extra Engineering link needs a little less horizontal space on narrow desktops.
 @media (min-width: 901px) and (max-width: 1150px) {
   .site-nav .nav-link { padding-inline: 10px; font-size: 12px; }
+}
+
+
+// Keep the symbol legible where the navigation leaves little horizontal room.
+@media (min-width: 901px) and (max-width: 1050px), (max-width: 360px) {
+  .site-header .site-mark strong { display: none; }
 }

@@ -1,4 +1,4 @@
-const CACHE = "shumdev-dmitry-offline-v1";
+const CACHE = "shumdev-dmitry-offline-v3";
 const OFFLINE = "/offline.html";
 
 // Keep only the offline notice in cache. Booking data always comes from the API.

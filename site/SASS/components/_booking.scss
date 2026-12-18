@@ -177,13 +177,10 @@
     letter-spacing: -0.025em;
   }
   &__brand {
-    color: $accent;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.07em;
-  }
-  &__brand span {
-    color: #a8444d;
+    display: block;
+    width: 30px;
+    height: auto;
+    flex: 0 0 auto;
   }
   &__session {
     font-size: 12px;

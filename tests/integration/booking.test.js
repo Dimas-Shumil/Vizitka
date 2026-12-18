@@ -261,3 +261,33 @@ test("Static multilingual SEO and indexing routes", async () => {
   await request(app).get("/ru").expect(301).expect("Location", "/ru/");
   await request(app).get("/th/index.html").expect(301).expect("Location", "/th/");
 });
+
+test("ShumDev brand and app icons are consistent across all languages", async () => {
+  for (const path of ["/", "/ru/", "/th/"]) {
+    const { text } = await request(app).get(path).expect(200);
+    assert.equal((text.match(/class="site-mark__symbol"/g) || []).length, 3);
+    assert.match(text, /shumdev-mark\.svg/);
+    assert.match(text, /dmitry-favicon\.svg/);
+    assert.match(text, /dmitry-180\.png/);
+    assert.match(text, /dmitry-192\.png\?v=3/);
+    assert.doesNotMatch(text, /DS<span>\.<\/span>/);
+  }
+  await request(app).get("/favicon.ico").expect(200);
+  await request(app).get("/site/img/pwa/shumdev-mark.svg").expect(200);
+  await request(app).get("/site/img/pwa/dmitry-favicon.svg").expect(200);
+  const manifest = JSON.parse((await request(app).get("/manifest.webmanifest").expect(200)).text);
+  assert.equal(manifest.id, "/dmitry-portfolio");
+  assert.equal(manifest.background_color, "#101010");
+  assert.equal(manifest.icons.filter((icon) => icon.purpose === "maskable").length, 2);
+  for (const icon of manifest.icons) {
+    const res = await request(app).get(icon.src).expect(200);
+    const size = Number(icon.sizes.split("x")[0]);
+    assert.equal(res.body.readUInt32BE(16), size);
+    assert.equal(res.body.readUInt32BE(20), size);
+  }
+  for (const size of [32, 64, 180]) {
+    const res = await request(app).get("/site/img/pwa/dmitry-" + size + ".png").expect(200);
+    assert.equal(res.body.readUInt32BE(16), size);
+    assert.equal(res.body.readUInt32BE(20), size);
+  }
+});
