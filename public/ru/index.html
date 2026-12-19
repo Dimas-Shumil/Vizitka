@@ -18,7 +18,7 @@
     <script src="/site/js/js.js" defer></script>
     <script src="/site/js/pwa-install.js" defer></script>
     <link rel="stylesheet" href="/site/css/footer-qr.css">
-    <link rel="stylesheet" href="/site/css/seo.css">
+    <link rel="stylesheet" href="/site/css/seo.css?v=ds-profile-1">
     <script src="/site/js/footer-qr.js" defer></script>
     <script type="module" src="/site/js/booking/index.js"></script>
   <link data-seo="" rel="canonical" href="https://ds.shumdev.ru/ru/">
@@ -536,21 +536,40 @@
       </section>
       <!-- Professional information is available to visitors and crawlers without JavaScript. -->
       <section class="professional-profile" id="professional-profile" aria-labelledby="professional-title">
+        <div class="professional-profile__frame" aria-hidden="true"></div>
         <h2 id="professional-title" data-i18n="seo.heading">Профессиональный профиль</h2>
-        <div class="professional-profile__grid">
-          <article><h3 data-i18n="seo.q1">Кто такой Дмитрий Шумилов?</h3><p data-i18n="seo.a1">Дмитрий Шумилов — full-stack инженер-программист и сооснователь ShumDev с опытом более четырёх лет в разработке программного обеспечения, развитии продуктов и управлении командой.</p></article>
-          <article><h3 data-i18n="seo.q2">Что разрабатывает ShumDev?</h3><p data-i18n="seo.a2">ShumDev создаёт сайты, веб-приложения и цифровые системы для бизнеса. Дмитрий сочетает фронтенд- и бэкенд-разработку с архитектурой баз данных, REST API и развёртыванием приложений.</p></article>
-          <article><h3 data-i18n="seo.q3">Какие технологии использует Дмитрий?</h3><p data-i18n="seo.a3">В его технологический стек входят JavaScript, TypeScript, React, Vue.js, Node.js, Express, PostgreSQL, SQLite, Prisma, Linux, Nginx, PM2 и Git.</p></article>
-          <article><h3 data-i18n="seo.q4">Что показывает демосистема бронирования?</h3><p data-i18n="seo.a4">Интерактивная демосистема показывает, как гость отправляет заявку, сервер сохраняет её в SQLite, а владелец подтверждает или отклоняет её. Каждая сессия изолирована; это не сервис реального бронирования.</p></article>
-          <article><h3 data-i18n="seo.q5">Как связаться с Дмитрием?</h3><p data-i18n="seo.a5">Связаться с Дмитрием можно через Telegram или электронную почту, познакомиться с разработками — на GitHub, а с компанией — на сайте ShumDev. Визитка доступна на английском, русском и тайском языках.</p></article>
+        <div class="professional-profile__panel">
+          <div class="professional-profile__grid">
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q1">Кто такой Дмитрий Шумилов?</h3>
+              <p data-i18n="seo.a1">Дмитрий Шумилов — full-stack инженер-программист и сооснователь ShumDev с опытом более четырёх лет в разработке программного обеспечения, развитии продуктов и управлении командой.</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q2">Что разрабатывает ShumDev?</h3>
+              <p data-i18n="seo.a2">ShumDev создаёт сайты, веб-приложения и цифровые системы для бизнеса. Дмитрий сочетает фронтенд- и бэкенд-разработку с архитектурой баз данных, REST API и развёртыванием приложений.</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q3">Какие технологии использует Дмитрий?</h3>
+              <p data-i18n="seo.a3">В его технологический стек входят JavaScript, TypeScript, React, Vue.js, Node.js, Express, PostgreSQL, SQLite, Prisma, Linux, Nginx, PM2 и Git.</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q4">Что показывает демосистема бронирования?</h3>
+              <p data-i18n="seo.a4">Интерактивная демосистема показывает, как гость отправляет заявку, сервер сохраняет её в SQLite, а владелец подтверждает или отклоняет её. Каждая сессия изолирована; это не сервис реального бронирования.</p>
+            </article>
+          </div>
+          <div class="professional-profile__contact">
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q5">Как связаться с Дмитрием?</h3>
+              <p data-i18n="seo.a5">Связаться с Дмитрием можно через Telegram или электронную почту, познакомиться с разработками — на GitHub, а с компанией — на сайте ShumDev. Визитка доступна на английском, русском и тайском языках.</p>
+            </article>
+            <nav class="professional-profile__links" aria-label="Контакты" data-i18n-aria-label="seo.contact">
+              <a href="https://t.me/dmitry_frontend">Telegram</a>
+              <a href="https://github.com/Dimas-Shumil">GitHub</a>
+              <a href="mailto:shum0@mail.ru">Email</a>
+              <a href="https://shumdev.ru/">ShumDev</a>
+            </nav>
+          </div>
         </div>
-        <nav class="professional-profile__links" aria-label="Контакты" data-i18n-aria-label="seo.contact">
-          <a href="https://t.me/dmitry_frontend">Telegram</a>
-          <a href="https://github.com/Dimas-Shumil">GitHub</a>
-          <a href="mailto:shum0@mail.ru">Email</a>
-          <a href="https://shumdev.ru/">ShumDev</a>
-          <a href="https://ps.shumdev.ru/">Pavel Shumilov</a>
-        </nav>
       </section>
     </main>
     <footer class="site-footer" id="contact" aria-labelledby="footer-title" tabindex="-1">

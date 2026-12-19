@@ -18,7 +18,7 @@
     <script src="/site/js/js.js" defer></script>
     <script src="/site/js/pwa-install.js" defer></script>
     <link rel="stylesheet" href="/site/css/footer-qr.css">
-    <link rel="stylesheet" href="/site/css/seo.css">
+    <link rel="stylesheet" href="/site/css/seo.css?v=ds-profile-1">
     <script src="/site/js/footer-qr.js" defer></script>
     <script type="module" src="/site/js/booking/index.js"></script>
   <link data-seo="" rel="canonical" href="https://ds.shumdev.ru/th/">
@@ -536,21 +536,40 @@
       </section>
       <!-- Professional information is available to visitors and crawlers without JavaScript. -->
       <section class="professional-profile" id="professional-profile" aria-labelledby="professional-title">
+        <div class="professional-profile__frame" aria-hidden="true"></div>
         <h2 id="professional-title" data-i18n="seo.heading">ข้อมูลวิชาชีพ</h2>
-        <div class="professional-profile__grid">
-          <article><h3 data-i18n="seo.q1">ดมิทรี ชูมิลอฟ คือใคร</h3><p data-i18n="seo.a1">ดมิทรี ชูมิลอฟ เป็นวิศวกรซอฟต์แวร์ฟูลสแตกและผู้ร่วมก่อตั้ง ShumDev มีประสบการณ์กว่า 4 ปีในการพัฒนาซอฟต์แวร์ พัฒนาผลิตภัณฑ์ และบริหารทีม</p></article>
-          <article><h3 data-i18n="seo.q2">ShumDev พัฒนาอะไร</h3><p data-i18n="seo.a2">ShumDev พัฒนาเว็บไซต์ เว็บแอปพลิเคชัน และระบบดิจิทัลสำหรับธุรกิจ ดมิทรีผสานการพัฒนาฟรอนต์เอนด์และแบ็กเอนด์เข้ากับสถาปัตยกรรมฐานข้อมูล REST API และการนำระบบขึ้นใช้งาน</p></article>
-          <article><h3 data-i18n="seo.q3">ดมิทรีใช้เทคโนโลยีอะไร</h3><p data-i18n="seo.a3">เทคโนโลยีที่ใช้ ได้แก่ JavaScript, TypeScript, React, Vue.js, Node.js, Express, PostgreSQL, SQLite, Prisma, Linux, Nginx, PM2 และ Git</p></article>
-          <article><h3 data-i18n="seo.q4">ระบบจองสาธิตแสดงอะไร</h3><p data-i18n="seo.a4">ระบบสาธิตแสดงการส่งคำขอจองของลูกค้า การบันทึกใน SQLite และการยืนยันหรือปฏิเสธโดยเจ้าของร้าน แต่ละเซสชันแยกจากกันและไม่ใช่บริการจองจริง</p></article>
-          <article><h3 data-i18n="seo.q5">ติดต่อดมิทรีอย่างไร</h3><p data-i18n="seo.a5">ติดต่อดมิทรีผ่าน Telegram หรืออีเมล ดูผลงานบน GitHub หรือเยี่ยมชมเว็บไซต์ ShumDev เว็บไซต์ส่วนตัวนี้มีภาษาอังกฤษ รัสเซีย และไทย</p></article>
+        <div class="professional-profile__panel">
+          <div class="professional-profile__grid">
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q1">ดมิทรี ชูมิลอฟ คือใคร</h3>
+              <p data-i18n="seo.a1">ดมิทรี ชูมิลอฟ เป็นวิศวกรซอฟต์แวร์ฟูลสแตกและผู้ร่วมก่อตั้ง ShumDev มีประสบการณ์กว่า 4 ปีในการพัฒนาซอฟต์แวร์ พัฒนาผลิตภัณฑ์ และบริหารทีม</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q2">ShumDev พัฒนาอะไร</h3>
+              <p data-i18n="seo.a2">ShumDev พัฒนาเว็บไซต์ เว็บแอปพลิเคชัน และระบบดิจิทัลสำหรับธุรกิจ ดมิทรีผสานการพัฒนาฟรอนต์เอนด์และแบ็กเอนด์เข้ากับสถาปัตยกรรมฐานข้อมูล REST API และการนำระบบขึ้นใช้งาน</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q3">ดมิทรีใช้เทคโนโลยีอะไร</h3>
+              <p data-i18n="seo.a3">เทคโนโลยีที่ใช้ ได้แก่ JavaScript, TypeScript, React, Vue.js, Node.js, Express, PostgreSQL, SQLite, Prisma, Linux, Nginx, PM2 และ Git</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q4">ระบบจองสาธิตแสดงอะไร</h3>
+              <p data-i18n="seo.a4">ระบบสาธิตแสดงการส่งคำขอจองของลูกค้า การบันทึกใน SQLite และการยืนยันหรือปฏิเสธโดยเจ้าของร้าน แต่ละเซสชันแยกจากกันและไม่ใช่บริการจองจริง</p>
+            </article>
+          </div>
+          <div class="professional-profile__contact">
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q5">ติดต่อดมิทรีอย่างไร</h3>
+              <p data-i18n="seo.a5">ติดต่อดมิทรีผ่าน Telegram หรืออีเมล ดูผลงานบน GitHub หรือเยี่ยมชมเว็บไซต์ ShumDev เว็บไซต์ส่วนตัวนี้มีภาษาอังกฤษ รัสเซีย และไทย</p>
+            </article>
+            <nav class="professional-profile__links" aria-label="ช่องทางติดต่อ" data-i18n-aria-label="seo.contact">
+              <a href="https://t.me/dmitry_frontend">Telegram</a>
+              <a href="https://github.com/Dimas-Shumil">GitHub</a>
+              <a href="mailto:shum0@mail.ru">Email</a>
+              <a href="https://shumdev.ru/">ShumDev</a>
+            </nav>
+          </div>
         </div>
-        <nav class="professional-profile__links" aria-label="ช่องทางติดต่อ" data-i18n-aria-label="seo.contact">
-          <a href="https://t.me/dmitry_frontend">Telegram</a>
-          <a href="https://github.com/Dimas-Shumil">GitHub</a>
-          <a href="mailto:shum0@mail.ru">Email</a>
-          <a href="https://shumdev.ru/">ShumDev</a>
-          <a href="https://ps.shumdev.ru/">Pavel Shumilov</a>
-        </nav>
       </section>
     </main>
     <footer class="site-footer" id="contact" aria-labelledby="footer-title" tabindex="-1">

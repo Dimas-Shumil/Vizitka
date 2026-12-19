@@ -291,3 +291,23 @@ test("ShumDev brand and app icons are consistent across all languages", async ()
     assert.equal(res.body.readUInt32BE(20), size);
   }
 });
+
+test("Professional profile keeps all localized answers and only Dmitry's contact links", async () => {
+  for (const route of ["/", "/ru/", "/th/"]) {
+    const { text } = await request(app).get(route).expect(200);
+    const profile = text.match(/<section class="professional-profile"[\s\S]*?<\/section>/)[0];
+    assert.match(profile, /class="professional-profile__panel"/);
+    for (let i = 1; i <= 5; i++) {
+      assert.match(profile, new RegExp('data-i18n="seo\\.q' + i + '">[^<]+<'));
+      assert.match(profile, new RegExp('data-i18n="seo\\.a' + i + '">[^<]+<'));
+    }
+    assert.equal((profile.match(/<a href=/g) || []).length, 4);
+    for (const href of ["https://t.me/dmitry_frontend", "https://github.com/Dimas-Shumil", "mailto:shum0@mail.ru", "https://shumdev.ru/"]) {
+      assert.ok(profile.includes('href="' + href + '"'));
+    }
+    assert.ok(!profile.includes("ps.shumdev.ru"));
+    assert.ok(text.includes('href="/site/css/seo.css?v=ds-profile-1"'));
+    assert.match(text, /class="footer__index"><span>05 \/<\/span>/);
+  }
+  await request(app).get("/site/css/seo.css?v=ds-profile-1").expect(200);
+});

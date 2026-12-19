@@ -18,7 +18,7 @@
     <script src="/site/js/js.js" defer></script>
     <script src="/site/js/pwa-install.js" defer></script>
     <link rel="stylesheet" href="/site/css/footer-qr.css">
-    <link rel="stylesheet" href="/site/css/seo.css">
+    <link rel="stylesheet" href="/site/css/seo.css?v=ds-profile-1">
     <script src="/site/js/footer-qr.js" defer></script>
     <script type="module" src="/site/js/booking/index.js"></script>
   <link data-seo="" rel="canonical" href="https://ds.shumdev.ru/">
@@ -536,21 +536,40 @@
       </section>
       <!-- Professional information is available to visitors and crawlers without JavaScript. -->
       <section class="professional-profile" id="professional-profile" aria-labelledby="professional-title">
+        <div class="professional-profile__frame" aria-hidden="true"></div>
         <h2 id="professional-title" data-i18n="seo.heading">Professional profile</h2>
-        <div class="professional-profile__grid">
-          <article><h3 data-i18n="seo.q1">Who is Dmitry Shumilov?</h3><p data-i18n="seo.a1">Dmitry Shumilov is a full-stack software engineer and co-founder of ShumDev with over four years of experience in software development, product development and team management.</p></article>
-          <article><h3 data-i18n="seo.q2">What does ShumDev develop?</h3><p data-i18n="seo.a2">ShumDev develops websites, web applications and digital business systems. Dmitry combines frontend and backend development with database architecture, REST APIs and deployment.</p></article>
-          <article><h3 data-i18n="seo.q3">What technologies does Dmitry use?</h3><p data-i18n="seo.a3">His technology stack includes JavaScript, TypeScript, React, Vue.js, Node.js, Express, PostgreSQL, SQLite, Prisma, Linux, Nginx, PM2 and Git.</p></article>
-          <article><h3 data-i18n="seo.q4">What does the booking demo show?</h3><p data-i18n="seo.a4">The interactive demo shows how a guest submits a reservation, how the server stores it in SQLite, and how an owner confirms or declines it. Each session is isolated; it is not a real booking service.</p></article>
-          <article><h3 data-i18n="seo.q5">How can I contact Dmitry?</h3><p data-i18n="seo.a5">Contact Dmitry through Telegram or email, explore his GitHub profile, or visit the ShumDev website. This portfolio is available in English, Russian and Thai.</p></article>
+        <div class="professional-profile__panel">
+          <div class="professional-profile__grid">
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q1">Who is Dmitry Shumilov?</h3>
+              <p data-i18n="seo.a1">Dmitry Shumilov is a full-stack software engineer and co-founder of ShumDev with over four years of experience in software development, product development and team management.</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q2">What does ShumDev develop?</h3>
+              <p data-i18n="seo.a2">ShumDev develops websites, web applications and digital business systems. Dmitry combines frontend and backend development with database architecture, REST APIs and deployment.</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q3">What technologies does Dmitry use?</h3>
+              <p data-i18n="seo.a3">His technology stack includes JavaScript, TypeScript, React, Vue.js, Node.js, Express, PostgreSQL, SQLite, Prisma, Linux, Nginx, PM2 and Git.</p>
+            </article>
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q4">What does the booking demo show?</h3>
+              <p data-i18n="seo.a4">The interactive demo shows how a guest submits a reservation, how the server stores it in SQLite, and how an owner confirms or declines it. Each session is isolated; it is not a real booking service.</p>
+            </article>
+          </div>
+          <div class="professional-profile__contact">
+            <article class="professional-profile__item">
+              <h3 data-i18n="seo.q5">How can I contact Dmitry?</h3>
+              <p data-i18n="seo.a5">Contact Dmitry through Telegram or email, explore his GitHub profile, or visit the ShumDev website. This portfolio is available in English, Russian and Thai.</p>
+            </article>
+            <nav class="professional-profile__links" aria-label="Contact links" data-i18n-aria-label="seo.contact">
+              <a href="https://t.me/dmitry_frontend">Telegram</a>
+              <a href="https://github.com/Dimas-Shumil">GitHub</a>
+              <a href="mailto:shum0@mail.ru">Email</a>
+              <a href="https://shumdev.ru/">ShumDev</a>
+            </nav>
+          </div>
         </div>
-        <nav class="professional-profile__links" aria-label="Contact links" data-i18n-aria-label="seo.contact">
-          <a href="https://t.me/dmitry_frontend">Telegram</a>
-          <a href="https://github.com/Dimas-Shumil">GitHub</a>
-          <a href="mailto:shum0@mail.ru">Email</a>
-          <a href="https://shumdev.ru/">ShumDev</a>
-          <a href="https://ps.shumdev.ru/">Pavel Shumilov</a>
-        </nav>
       </section>
     </main>
     <footer class="site-footer" id="contact" aria-labelledby="footer-title" tabindex="-1">

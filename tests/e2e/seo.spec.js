@@ -72,3 +72,33 @@ test("Crawler resources, schema and duplicate URL redirects", async ({request}) 
     expect(res.headers().location).toBe(destination);
   }
 });
+
+test("Professional profile fits desktop and narrow mobile in every language", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [, route, heading] of locales) {
+      await page.goto(route);
+      const profile = page.locator("#professional-profile");
+      await expect(profile.locator("h2")).toHaveText(heading);
+      await expect(profile.locator("h3")).toHaveCount(5);
+      const links = profile.locator(".professional-profile__links a");
+      await expect(links).toHaveCount(4);
+      await expect(profile.locator('a[href="https://ps.shumdev.ru/"]')).toHaveCount(0);
+      const layout = await profile.evaluate(el => {
+        const panel = el.querySelector(".professional-profile__panel");
+        const grid = el.querySelector(".professional-profile__grid");
+        return {
+          fits: el.scrollWidth <= el.clientWidth + 1 && panel.scrollWidth <= panel.clientWidth + 1,
+          columns: getComputedStyle(grid).gridTemplateColumns.split(" ").length,
+          touchTargets: [...el.querySelectorAll("nav a")].every(a => a.getBoundingClientRect().height >= 44)
+        };
+      });
+      expect(layout.fits).toBe(true);
+      expect(layout.columns).toBe(width <= 720 ? 1 : 2);
+      expect(layout.touchTargets).toBe(true);
+    }
+  }
+  await context.close();
+});

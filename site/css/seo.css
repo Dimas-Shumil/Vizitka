@@ -1,12 +1,174 @@
-/* Keep the existing visual system and extend it with a readable professional profile. */
+/* The profile uses the same Porcelain Crimson canvas, gutters and frame as Engineering and Contact. */
 .language-switch__button { text-decoration: none; }
-.professional-profile { color: #292327; padding: clamp(36px,6vw,88px) clamp(20px,5vw,80px); border-top: 1px solid #801f3026; background: #f4f1ee; }
-.professional-profile h2 { font-size: clamp(24px,3vw,42px); margin: 0 0 24px; line-height: 1.15; }
-.professional-profile__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 48px; }
-.professional-profile h3 { font-size: 17px; line-height: 1.4; margin: 0 0 8px; }
-.professional-profile p { font-size: 15px; line-height: 1.65; margin: 0; color: #51454a; overflow-wrap: anywhere; }
-.professional-profile__links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
-.professional-profile__links a { color: #801f30; font-weight: 700; text-decoration: none; }
-.professional-profile__links a:hover { color: #292327; }
-.professional-profile__links a:focus-visible { outline: 2px solid #801f30; outline-offset: 4px; }
-@media (max-width: 720px) { .professional-profile__grid { grid-template-columns: 1fr; } }
+
+.professional-profile {
+  --profile-accent: #801f30;
+  --profile-line: #801f3026;
+  --profile-ease: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  isolation: isolate;
+  padding: clamp(36px, 4.5vw, 86px) 5.4% clamp(40px, 4.1vw, 79px);
+  color: #292327;
+  background: transparent;
+  scroll-margin-top: 85px;
+}
+
+.professional-profile__frame {
+  position: absolute;
+  inset: clamp(8px, 1.8vw, 34px);
+  border: 1px solid #801f3040;
+  border-radius: clamp(15px, 1.5vw, 29px);
+  box-shadow: inset 0 1px 1px #ffffff90;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.professional-profile h2 {
+  margin: 0 0 clamp(22px, 2.5vw, 48px);
+  color: var(--profile-accent);
+  font-size: clamp(32px, 4.25vw, 82px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(140deg, #a03948, #801f30 58%, #671827);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.professional-profile__panel {
+  min-width: 0;
+  padding: clamp(21px, 2.7vw, 52px);
+  border: 1px solid #ffffffdf;
+  border-radius: clamp(20px, 2vw, 38px);
+  background: linear-gradient(125deg, #ffffffa8, #faf8f5a6 56%, #f5f0edd9);
+  box-shadow: inset 0 1px 1px #ffffffd9, 0 8px 20px #4936380b,
+    0 22px 50px #49363812;
+}
+
+.professional-profile__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.professional-profile__item {
+  min-width: 0;
+}
+
+.professional-profile__grid > .professional-profile__item {
+  padding: clamp(20px, 2vw, 38px) 0;
+  border-bottom: 1px solid var(--profile-line);
+}
+
+.professional-profile__grid > .professional-profile__item:nth-child(-n+2) {
+  padding-top: 0;
+}
+
+.professional-profile__grid > .professional-profile__item:nth-child(odd) {
+  padding-right: clamp(24px, 3.2vw, 64px);
+}
+
+.professional-profile h3 {
+  margin: 0 0 10px;
+  color: var(--profile-accent);
+  font-size: clamp(19px, 1.65vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+.professional-profile p {
+  margin: 0;
+  color: #3e3639;
+  font-size: clamp(15px, 1.15vw, 22px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.professional-profile__contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 56px);
+  align-items: center;
+  padding-top: clamp(20px, 2vw, 38px);
+}
+
+.professional-profile__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.professional-profile__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px clamp(15px, 1.4vw, 27px);
+  border: 1px solid #801f3033;
+  border-radius: 999px;
+  color: var(--profile-accent);
+  background: linear-gradient(145deg, #ffffffcf, #f4efed70);
+  box-shadow: inset 0 1px 1px #fff, 0 5px 13px #4936380c;
+  text-decoration: none;
+  font-size: clamp(14px, 1vw, 19px);
+  font-weight: 700;
+  transition: transform .3s var(--profile-ease), box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.professional-profile__links a:first-child {
+  color: #fff;
+  border-color: #801f30;
+  background: linear-gradient(145deg, #a8444d, #801f30 70%, #681725);
+  box-shadow: inset 0 1px 1px #ffffff60, 0 7px 18px #801f3026;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .professional-profile__links a:hover {
+    transform: translateY(-2px);
+    border-color: #a8444d;
+    box-shadow: inset 0 1px 2px #ffffffb3, 0 9px 22px #801f3020;
+  }
+}
+
+.professional-profile__links a:active { transform: scale(.98); }
+.professional-profile__links a:focus-visible {
+  outline: 2px solid var(--profile-accent);
+  outline-offset: 3px;
+}
+
+html[lang="th"] .professional-profile :is(h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 1150px) {
+  .professional-profile__contact { grid-template-columns: 1fr; gap: 18px; }
+  .professional-profile__links { justify-content: flex-start; }
+}
+
+@media (max-width: 720px) {
+  .professional-profile { padding-inline: 6%; }
+  .professional-profile h2 { font-size: clamp(29px, 6.5vw, 43px); letter-spacing: -.045em; }
+  .professional-profile__panel { padding: clamp(16px, 4.5vw, 24px); }
+  .professional-profile__grid { grid-template-columns: 1fr; }
+  .professional-profile__grid > .professional-profile__item:nth-child(odd) { padding-right: 0; }
+  .professional-profile__grid > .professional-profile__item:nth-child(2) { padding-top: 20px; }
+  .professional-profile__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .professional-profile__links a { padding-inline: 8px; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .professional-profile__links a { transition: none; }
+  .professional-profile__links a:is(:hover, :active) { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .professional-profile h2 { background: none; -webkit-text-fill-color: currentColor; }
+  .professional-profile__links a { border: 1px solid ButtonText; }
+}
